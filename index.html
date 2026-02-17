@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>detected.fbi</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #0a0f1c, #000814);
+    font-family: 'Courier New', monospace;
+    color: #00ffcc;
+}
+
+header {
+    background: #020c1b;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #00ffcc;
+    box-shadow: 0 0 20px #00ffcc44;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+    letter-spacing: 4px;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #00ffaa;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: #011627;
+    padding: 20px;
+    border: 1px solid #00ffcc55;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #00ffcc22;
+}
+
+.card h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #00ffcc55;
+    padding-bottom: 10px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffcc;
+    color: #000814;
+}
+
+.terminal {
+    background: black;
+    padding: 15px;
+    height: 200px;
+    overflow-y: auto;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #00ffcc44;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DETECTED.FBI</h1>
+    <p>Cyber Investigation Interface • Secure Terminal Access</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>System Scan</h2>
+        <button onclick="scan()">Initiate Scan</button>
+        <div class="terminal" id="terminal"></div>
+    </div>
+
+    <div class="card">
+        <h2>Agent Console</h2>
+        <p>Status: <span id="status">ONLINE</span></p>
+        <button onclick="toggleStatus()">Toggle Status</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 detected.fbi • Cyber Division Interface
+</footer>
+
+<script>
+function scan() {
+    const terminal = document.getElementById("terminal");
+    terminal.innerHTML = "";
+
+    let messages = [
+        "Initializing secure scan...",
+        "Connecting to encrypted network...",
+        "Scanning IP traces...",
+        "Analyzing digital fingerprints...",
+        "Scan complete. No threats detected."
+    ];
+
+    let i = 0;
+    let interval = setInterval(() => {
+        terminal.innerHTML += messages[i] + "<br>";
+        terminal.scrollTop = terminal.scrollHeight;
+        i++;
+        if (i >= messages.length) clearInterval(interval);
+    }, 800);
+}
+
+function toggleStatus() {
+    const status = document.getElementById("status");
+    if (status.innerText === "ONLINE") {
+        status.innerText = "OFFLINE";
+        status.style.color = "red";
+    } else {
+        status.innerText = "ONLINE";
+        status.style.color = "#00ffcc";
+    }
+}
+</script>
+
+</body>
+</html>
